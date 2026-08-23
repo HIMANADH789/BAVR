@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bavr"
+version = "0.1.0"
+description = "BAVR — Bidirectional Attention Verification and Rectification: a recurrent state-correction architecture"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "numpy>=1.24",
+]
+
+[tool.setuptools.packages.find]
+include = ["bavr*"]
+
+[tool.pytest.ini_options]
+testpaths = ["../tests/test_bavr_core"]
+pythonpath = ["."]
+addopts = "--import-mode=importlib"

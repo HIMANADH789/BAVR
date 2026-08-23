@@ -1,0 +1,111 @@
+{
+  "run_id": "s0_e6681b57",
+  "config": {
+    "seed": 42,
+    "repetitions": 3
+  },
+  "results": [
+    {
+      "run_id": "s0_e6681b57",
+      "repetition": 0,
+      "accepted": true,
+      "cycles": 2,
+      "agent_invocations": 6,
+      "retrieval_calls": 6,
+      "denied_actions": 0,
+      "promoted_count": 6,
+      "exposure_consumed": 0.0,
+      "termination_reason": "evidence_frontier_satisfied",
+      "inner_bavr_invocations": 0
+    },
+    {
+      "run_id": "s0_e6681b57",
+      "repetition": 1,
+      "accepted": true,
+      "cycles": 2,
+      "agent_invocations": 6,
+      "retrieval_calls": 6,
+      "denied_actions": 0,
+      "promoted_count": 6,
+      "exposure_consumed": 0.0,
+      "termination_reason": "evidence_frontier_satisfied",
+      "inner_bavr_invocations": 0
+    },
+    {
+      "run_id": "s0_e6681b57",
+      "repetition": 2,
+      "accepted": true,
+      "cycles": 2,
+      "agent_invocations": 6,
+      "retrieval_calls": 6,
+      "denied_actions": 0,
+      "promoted_count": 6,
+      "exposure_consumed": 0.0,
+      "termination_reason": "evidence_frontier_satisfied",
+      "inner_bavr_invocations": 0
+    }
+  ],
+  "trajectories": [
+    [
+      {
+        "cycle": 0,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "promoted": [
+          "ev_p_sensor_0_0",
+          "ev_p_log_0_0",
+          "ev_p_expert_0_0"
+        ]
+      }
+    ],
+    [
+      {
+        "cycle": 0,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "promoted": [
+          "ev_p_sensor_0_0",
+          "ev_p_log_0_0",
+          "ev_p_expert_0_0"
+        ]
+      }
+    ],
+    [
+      {
+        "cycle": 0,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "promoted": [
+          "ev_p_sensor_0_0",
+          "ev_p_log_0_0",
+          "ev_p_expert_0_0"
+        ]
+      }
+    ]
+  ],
+  "deterministic_match": true
+}

@@ -1,0 +1,4 @@
+run_id,repetition,accepted,cycles,agent_invocations,retrieval_calls,denied_actions,promoted_count,exposure_consumed,termination_reason,inner_bavr_invocations,initial_agent_calls,outer_revision_cycles,total_agent_calls,total_retrieval_calls,revision_events,inner_bavr_steps
+s0_14093c47,0,True,1,3,3,0,3,0.0,evidence_frontier_satisfied,0,3,0,3,3,0,0
+s0_14093c47,1,True,1,3,3,0,3,0.0,evidence_frontier_satisfied,0,3,0,3,3,0,0
+s0_14093c47,2,True,1,3,3,0,3,0.0,evidence_frontier_satisfied,0,3,0,3,3,0,0

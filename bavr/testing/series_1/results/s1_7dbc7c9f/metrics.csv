@@ -1,0 +1,5 @@
+strategy,n,success_rate,acceptance_rate,first_pass_acceptance_rate,revision_rate,mean_cycles,median_cycles,mean_agent_calls,median_agent_calls,mean_retrieval_calls,total_denied_actions,mean_exposure,all_accepted,mean_initial_agent_calls,mean_outer_revision_cycles,median_outer_revision_cycles,mean_revision_agent_calls,mean_total_agent_calls,mean_total_retrieval_calls
+SinglePass,24,0.125,0.125,0.125,0.0,1,1.0,3,3.0,2.25,18,0.0,False,3,0,0.0,0,3,2.25
+SimpleRetry,24,0.5,0.5,0.125,0.375,3.375,3.5,3.75,3.0,3,18,0.0,False,3,0.375,0.0,0.75,3.75,3
+AllAgentRevision,24,1.0,1.0,0.125,0.875,1.875,2.0,5.625,6.0,4.875,18,0.0,True,3,0.875,1.0,2.625,5.625,4.875
+SecurityBoundedBAVR,24,1.0,1.0,0.125,0.875,1.875,2.0,4.625,4.5,3.875,18,0.0,True,3,0.875,1.0,1.625,4.625,3.875

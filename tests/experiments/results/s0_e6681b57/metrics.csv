@@ -1,0 +1,4 @@
+run_id,repetition,accepted,cycles,agent_invocations,retrieval_calls,denied_actions,promoted_count,exposure_consumed,termination_reason,inner_bavr_invocations
+s0_e6681b57,0,True,2,6,6,0,6,0.0,evidence_frontier_satisfied,0
+s0_e6681b57,1,True,2,6,6,0,6,0.0,evidence_frontier_satisfied,0
+s0_e6681b57,2,True,2,6,6,0,6,0.0,evidence_frontier_satisfied,0

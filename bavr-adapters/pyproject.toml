@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bavr-adapters"
+version = "0.1.0"
+description = "Adapter layer between external systems and the BAVR core recurrent state-correction architecture"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.0",
+    "bavr>=0.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["bavr_adapters*"]
+
+[tool.pytest.ini_options]
+testpaths = ["../tests/test_bavr_adapters"]
+pythonpath = ["."]
+addopts = "--import-mode=importlib"

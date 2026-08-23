@@ -1,0 +1,312 @@
+{
+  "run_id": "s0_9bf24e76",
+  "config": {
+    "seed": 42,
+    "repetitions": 3
+  },
+  "results": [
+    {
+      "run_id": "s0_9bf24e76",
+      "repetition": 0,
+      "seed": 42,
+      "accepted": false,
+      "cycles": 6,
+      "agent_invocations": 18,
+      "retrieval_calls": 0,
+      "denied_actions": 0,
+      "promoted_count": 0,
+      "exposure_consumed": 0.0,
+      "termination_reason": "max_cycles",
+      "inner_bavr_invocations": 0
+    },
+    {
+      "run_id": "s0_9bf24e76",
+      "repetition": 1,
+      "seed": 42,
+      "accepted": false,
+      "cycles": 6,
+      "agent_invocations": 18,
+      "retrieval_calls": 0,
+      "denied_actions": 0,
+      "promoted_count": 0,
+      "exposure_consumed": 0.0,
+      "termination_reason": "max_cycles",
+      "inner_bavr_invocations": 0
+    },
+    {
+      "run_id": "s0_9bf24e76",
+      "repetition": 2,
+      "seed": 42,
+      "accepted": false,
+      "cycles": 6,
+      "agent_invocations": 18,
+      "retrieval_calls": 0,
+      "denied_actions": 0,
+      "promoted_count": 0,
+      "exposure_consumed": 0.0,
+      "termination_reason": "max_cycles",
+      "inner_bavr_invocations": 0
+    }
+  ],
+  "trajectories": [
+    [
+      {
+        "cycle": 0,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer"
+        ],
+        "promoted": [],
+        "denied": []
+      },
+      {
+        "cycle": 1,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer"
+        ],
+        "promoted": [],
+        "denied": []
+      },
+      {
+        "cycle": 2,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer"
+        ],
+        "promoted": [],
+        "denied": []
+      },
+      {
+        "cycle": 3,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer"
+        ],
+        "promoted": [],
+        "denied": []
+      },
+      {
+        "cycle": 4,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer"
+        ],
+        "promoted": [],
+        "denied": []
+      },
+      {
+        "cycle": 5,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer"
+        ],
+        "promoted": [],
+        "denied": []
+      }
+    ],
+    [
+      {
+        "cycle": 0,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer"
+        ],
+        "promoted": [],
+        "denied": []
+      },
+      {
+        "cycle": 1,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer"
+        ],
+        "promoted": [],
+        "denied": []
+      },
+      {
+        "cycle": 2,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer"
+        ],
+        "promoted": [],
+        "denied": []
+      },
+      {
+        "cycle": 3,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer"
+        ],
+        "promoted": [],
+        "denied": []
+      },
+      {
+        "cycle": 4,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer"
+        ],
+        "promoted": [],
+        "denied": []
+      },
+      {
+        "cycle": 5,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer"
+        ],
+        "promoted": [],
+        "denied": []
+      }
+    ],
+    [
+      {
+        "cycle": 0,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer"
+        ],
+        "promoted": [],
+        "denied": []
+      },
+      {
+        "cycle": 1,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer"
+        ],
+        "promoted": [],
+        "denied": []
+      },
+      {
+        "cycle": 2,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer"
+        ],
+        "promoted": [],
+        "denied": []
+      },
+      {
+        "cycle": 3,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer"
+        ],
+        "promoted": [],
+        "denied": []
+      },
+      {
+        "cycle": 4,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer"
+        ],
+        "promoted": [],
+        "denied": []
+      },
+      {
+        "cycle": 5,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [
+          "analyst",
+          "reviewer"
+        ],
+        "promoted": [],
+        "denied": []
+      }
+    ]
+  ],
+  "deterministic_match": true
+}

@@ -1,0 +1,20 @@
+{
+  "SimpleRetry": {
+    "mean_precision": 1.0,
+    "mean_recall": 1.0,
+    "mean_f1": 1.0,
+    "n_tasks_with_ground_truth": 3
+  },
+  "AllAgentRevision": {
+    "mean_precision": 0.619047619047619,
+    "mean_recall": 1.0,
+    "mean_f1": 0.7285714285714285,
+    "n_tasks_with_ground_truth": 7
+  },
+  "SecurityBoundedBAVR": {
+    "mean_precision": 1.0,
+    "mean_recall": 1.0,
+    "mean_f1": 1.0,
+    "n_tasks_with_ground_truth": 7
+  }
+}

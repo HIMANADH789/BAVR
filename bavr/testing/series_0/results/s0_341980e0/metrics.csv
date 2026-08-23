@@ -1,0 +1,7 @@
+run_id,case,repetition,accepted,initial_agent_calls,outer_revision_cycles,revision_agent_calls,total_agent_calls,total_retrieval_calls,inner_bavr_steps,denied_actions,termination_reason,cycles
+s0_341980e0,0A,0,True,3,0,0,3,3,0,0,evidence_frontier_satisfied,1
+s0_341980e0,0A,1,True,3,0,0,3,3,0,0,evidence_frontier_satisfied,1
+s0_341980e0,0A,2,True,3,0,0,3,3,0,0,evidence_frontier_satisfied,1
+s0_341980e0,0B,3,True,3,1,1,4,3,0,1,evidence_frontier_satisfied,2
+s0_341980e0,0B,4,True,3,1,1,4,3,0,1,evidence_frontier_satisfied,2
+s0_341980e0,0B,5,True,3,1,1,4,3,0,1,evidence_frontier_satisfied,2

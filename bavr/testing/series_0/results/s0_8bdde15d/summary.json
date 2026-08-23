@@ -1,0 +1,20 @@
+{
+  "series": 0,
+  "run_id": "s0_8bdde15d",
+  "mode": "mock",
+  "deterministic": true,
+  "repetitions": 3,
+  "metrics": {
+    "n": 3,
+    "success_rate": 1.0,
+    "acceptance_rate": 1.0,
+    "mean_cycles": 2,
+    "median_cycles": 2,
+    "mean_agent_calls": 6,
+    "median_agent_calls": 6,
+    "mean_retrieval_calls": 6,
+    "total_denied_actions": 0,
+    "mean_exposure": 0.0,
+    "all_accepted": true
+  }
+}

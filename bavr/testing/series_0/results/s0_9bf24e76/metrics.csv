@@ -1,0 +1,4 @@
+run_id,repetition,seed,accepted,cycles,agent_invocations,retrieval_calls,denied_actions,promoted_count,exposure_consumed,termination_reason,inner_bavr_invocations
+s0_9bf24e76,0,42,False,6,18,0,0,0,0.0,max_cycles,0
+s0_9bf24e76,1,42,False,6,18,0,0,0,0.0,max_cycles,0
+s0_9bf24e76,2,42,False,6,18,0,0,0,0.0,max_cycles,0

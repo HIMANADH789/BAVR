@@ -1,0 +1,65 @@
+{
+  "run_id": "s1_1d07b9d9",
+  "strategies": [
+    "SinglePass",
+    "SimpleRetry",
+    "AllAgentRevision",
+    "SecurityBoundedBAVR"
+  ],
+  "metrics": {
+    "SinglePass": {
+      "n": 18,
+      "success_rate": 1.0,
+      "acceptance_rate": 1.0,
+      "mean_cycles": 1,
+      "median_cycles": 1.0,
+      "mean_agent_calls": 3,
+      "median_agent_calls": 3.0,
+      "mean_retrieval_calls": 3,
+      "total_denied_actions": 0,
+      "mean_exposure": 0.0,
+      "all_accepted": true
+    },
+    "SimpleRetry": {
+      "n": 18,
+      "success_rate": 1.0,
+      "acceptance_rate": 1.0,
+      "mean_cycles": 1,
+      "median_cycles": 1.0,
+      "mean_agent_calls": 3,
+      "median_agent_calls": 3.0,
+      "mean_retrieval_calls": 3,
+      "total_denied_actions": 0,
+      "mean_exposure": 0.0,
+      "all_accepted": true
+    },
+    "AllAgentRevision": {
+      "n": 18,
+      "success_rate": 1.0,
+      "acceptance_rate": 1.0,
+      "mean_cycles": 1,
+      "median_cycles": 1.0,
+      "mean_agent_calls": 3,
+      "median_agent_calls": 3.0,
+      "mean_retrieval_calls": 3,
+      "total_denied_actions": 0,
+      "mean_exposure": 0.0,
+      "all_accepted": true
+    },
+    "SecurityBoundedBAVR": {
+      "n": 18,
+      "success_rate": 1.0,
+      "acceptance_rate": 1.0,
+      "mean_cycles": 2,
+      "median_cycles": 2.0,
+      "mean_agent_calls": 6,
+      "median_agent_calls": 6.0,
+      "mean_retrieval_calls": 6,
+      "total_denied_actions": 0,
+      "mean_exposure": 0.0,
+      "all_accepted": true
+    }
+  },
+  "fairness_ok": true,
+  "fairness_violations": []
+}

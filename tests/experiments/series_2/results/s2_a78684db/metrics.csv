@@ -1,0 +1,5 @@
+mode,n,success_rate,acceptance_rate,mean_cycles,median_cycles,mean_agent_calls,median_agent_calls,mean_retrieval_calls,total_denied_actions,mean_exposure,all_accepted
+NoCommunication,18,1.0,1.0,2,2.0,6,6.0,6,0,0.0,True
+Unrestricted,18,1.0,1.0,2,2.0,6,6.0,6,0,0.0,True
+Controlled,18,1.0,1.0,2,2.0,6,6.0,6,0,0.0,True
+FullOuterSystem,18,1.0,1.0,2,2.0,6,6.0,6,0,0.0,True

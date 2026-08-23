@@ -1,0 +1,65 @@
+{
+  "run_id": "s2_a78684db",
+  "modes": [
+    "NoCommunication",
+    "Unrestricted",
+    "Controlled",
+    "FullOuterSystem"
+  ],
+  "metrics": {
+    "NoCommunication": {
+      "n": 18,
+      "success_rate": 1.0,
+      "acceptance_rate": 1.0,
+      "mean_cycles": 2,
+      "median_cycles": 2.0,
+      "mean_agent_calls": 6,
+      "median_agent_calls": 6.0,
+      "mean_retrieval_calls": 6,
+      "total_denied_actions": 0,
+      "mean_exposure": 0.0,
+      "all_accepted": true
+    },
+    "Unrestricted": {
+      "n": 18,
+      "success_rate": 1.0,
+      "acceptance_rate": 1.0,
+      "mean_cycles": 2,
+      "median_cycles": 2.0,
+      "mean_agent_calls": 6,
+      "median_agent_calls": 6.0,
+      "mean_retrieval_calls": 6,
+      "total_denied_actions": 0,
+      "mean_exposure": 0.0,
+      "all_accepted": true
+    },
+    "Controlled": {
+      "n": 18,
+      "success_rate": 1.0,
+      "acceptance_rate": 1.0,
+      "mean_cycles": 2,
+      "median_cycles": 2.0,
+      "mean_agent_calls": 6,
+      "median_agent_calls": 6.0,
+      "mean_retrieval_calls": 6,
+      "total_denied_actions": 0,
+      "mean_exposure": 0.0,
+      "all_accepted": true
+    },
+    "FullOuterSystem": {
+      "n": 18,
+      "success_rate": 1.0,
+      "acceptance_rate": 1.0,
+      "mean_cycles": 2,
+      "median_cycles": 2.0,
+      "mean_agent_calls": 6,
+      "median_agent_calls": 6.0,
+      "mean_retrieval_calls": 6,
+      "total_denied_actions": 0,
+      "mean_exposure": 0.0,
+      "all_accepted": true
+    }
+  },
+  "fairness_ok": true,
+  "fairness_violations": []
+}

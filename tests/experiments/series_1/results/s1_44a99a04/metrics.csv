@@ -1,0 +1,5 @@
+strategy,n,success_rate,acceptance_rate,mean_cycles,median_cycles,mean_agent_calls,median_agent_calls,mean_retrieval_calls,total_denied_actions,mean_exposure,all_accepted
+SinglePass,18,1.0,1.0,1,1.0,3,3.0,3,0,0.0,True
+SimpleRetry,18,1.0,1.0,1,1.0,3,3.0,3,0,0.0,True
+AllAgentRevision,18,1.0,1.0,1,1.0,3,3.0,3,0,0.0,True
+SecurityBoundedBAVR,18,1.0,1.0,2,2.0,6,6.0,6,0,0.0,True

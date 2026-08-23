@@ -1,0 +1,91 @@
+{
+  "run_id": "s0_db4c72ae",
+  "config": {
+    "seed": 42,
+    "repetitions": 1
+  },
+  "case_0a": {
+    "results": [
+      {
+        "run_id": "s0_db4c72ae",
+        "case": "0A",
+        "repetition": 0,
+        "accepted": true,
+        "initial_agent_calls": 3,
+        "outer_revision_cycles": 0,
+        "revision_agent_calls": 0,
+        "total_agent_calls": 3,
+        "total_retrieval_calls": 3,
+        "inner_bavr_steps": 0,
+        "denied_actions": 0,
+        "termination_reason": "evidence_frontier_satisfied",
+        "cycles": 1
+      }
+    ],
+    "deterministic": true,
+    "invariant": true
+  },
+  "case_0b": {
+    "results": [
+      {
+        "run_id": "s0_db4c72ae",
+        "case": "0B",
+        "repetition": 1,
+        "accepted": true,
+        "initial_agent_calls": 3,
+        "outer_revision_cycles": 1,
+        "revision_agent_calls": 1,
+        "total_agent_calls": 4,
+        "total_retrieval_calls": 3,
+        "inner_bavr_steps": 0,
+        "denied_actions": 1,
+        "termination_reason": "evidence_frontier_satisfied",
+        "cycles": 2
+      }
+    ],
+    "deterministic": true,
+    "invariant": true
+  },
+  "metrics_0a": {
+    "n": 1,
+    "success_rate": 1.0,
+    "acceptance_rate": 1.0,
+    "first_pass_acceptance_rate": 1.0,
+    "revision_rate": 0.0,
+    "mean_cycles": 1,
+    "median_cycles": 1,
+    "mean_agent_calls": 3,
+    "median_agent_calls": 3,
+    "mean_retrieval_calls": 3,
+    "total_denied_actions": 0,
+    "mean_exposure": 0.0,
+    "all_accepted": true,
+    "mean_initial_agent_calls": 3,
+    "mean_outer_revision_cycles": 0,
+    "median_outer_revision_cycles": 0,
+    "mean_revision_agent_calls": 0,
+    "mean_total_agent_calls": 3,
+    "mean_total_retrieval_calls": 3
+  },
+  "metrics_0b": {
+    "n": 1,
+    "success_rate": 1.0,
+    "acceptance_rate": 1.0,
+    "first_pass_acceptance_rate": 0.0,
+    "revision_rate": 1.0,
+    "mean_cycles": 2,
+    "median_cycles": 2,
+    "mean_agent_calls": 4,
+    "median_agent_calls": 4,
+    "mean_retrieval_calls": 3,
+    "total_denied_actions": 1,
+    "mean_exposure": 0.0,
+    "all_accepted": true,
+    "mean_initial_agent_calls": 3,
+    "mean_outer_revision_cycles": 1,
+    "median_outer_revision_cycles": 1,
+    "mean_revision_agent_calls": 1,
+    "mean_total_agent_calls": 4,
+    "mean_total_retrieval_calls": 3
+  }
+}

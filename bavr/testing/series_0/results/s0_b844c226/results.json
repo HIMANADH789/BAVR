@@ -1,0 +1,117 @@
+{
+  "run_id": "s0_b844c226",
+  "config": {
+    "seed": 42,
+    "repetitions": 3
+  },
+  "results": [
+    {
+      "run_id": "s0_b844c226",
+      "repetition": 0,
+      "accepted": true,
+      "cycles": 1,
+      "agent_invocations": 3,
+      "retrieval_calls": 3,
+      "denied_actions": 0,
+      "promoted_count": 3,
+      "exposure_consumed": 0.0,
+      "termination_reason": "evidence_frontier_satisfied",
+      "inner_bavr_invocations": 0,
+      "initial_agent_calls": 3,
+      "outer_revision_cycles": 0,
+      "total_agent_calls": 3,
+      "total_retrieval_calls": 3,
+      "revision_events": 0,
+      "inner_bavr_steps": 0
+    },
+    {
+      "run_id": "s0_b844c226",
+      "repetition": 1,
+      "accepted": true,
+      "cycles": 1,
+      "agent_invocations": 3,
+      "retrieval_calls": 3,
+      "denied_actions": 0,
+      "promoted_count": 3,
+      "exposure_consumed": 0.0,
+      "termination_reason": "evidence_frontier_satisfied",
+      "inner_bavr_invocations": 0,
+      "initial_agent_calls": 3,
+      "outer_revision_cycles": 0,
+      "total_agent_calls": 3,
+      "total_retrieval_calls": 3,
+      "revision_events": 0,
+      "inner_bavr_steps": 0
+    },
+    {
+      "run_id": "s0_b844c226",
+      "repetition": 2,
+      "accepted": true,
+      "cycles": 1,
+      "agent_invocations": 3,
+      "retrieval_calls": 3,
+      "denied_actions": 0,
+      "promoted_count": 3,
+      "exposure_consumed": 0.0,
+      "termination_reason": "evidence_frontier_satisfied",
+      "inner_bavr_invocations": 0,
+      "initial_agent_calls": 3,
+      "outer_revision_cycles": 0,
+      "total_agent_calls": 3,
+      "total_retrieval_calls": 3,
+      "revision_events": 0,
+      "inner_bavr_steps": 0
+    }
+  ],
+  "trajectories": [
+    [
+      {
+        "cycle": 0,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [],
+        "promoted": [
+          "ev_p_sensor_0_0",
+          "ev_p_log_0_0",
+          "ev_p_expert_0_0"
+        ]
+      }
+    ],
+    [
+      {
+        "cycle": 0,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [],
+        "promoted": [
+          "ev_p_sensor_0_0",
+          "ev_p_log_0_0",
+          "ev_p_expert_0_0"
+        ]
+      }
+    ],
+    [
+      {
+        "cycle": 0,
+        "agents_executed": [
+          "analyst",
+          "reviewer",
+          "specialist"
+        ],
+        "agents_revised": [],
+        "promoted": [
+          "ev_p_sensor_0_0",
+          "ev_p_log_0_0",
+          "ev_p_expert_0_0"
+        ]
+      }
+    ]
+  ],
+  "deterministic_match": true
+}
