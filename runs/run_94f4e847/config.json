@@ -1,0 +1,9 @@
+{
+  "run_id": "run_94f4e847",
+  "experiment": "pilot",
+  "mode": "mock",
+  "scale": "small",
+  "seed": 42,
+  "tasks": 2,
+  "duration_seconds": null
+}

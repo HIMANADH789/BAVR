@@ -1,0 +1,12 @@
+{
+  "run_id": "run_e668328a",
+  "status": "DURATION_LIMIT",
+  "experiment": "pilot",
+  "mode": "real",
+  "tasks_total": 2,
+  "tasks_completed": 2,
+  "current_task": "NEXORA_001",
+  "current_baseline": "B6",
+  "provider_calls": 66,
+  "last_update": "2026-08-26T17:46:43.231391+00:00"
+}

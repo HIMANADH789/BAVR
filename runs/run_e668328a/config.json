@@ -1,0 +1,9 @@
+{
+  "run_id": "run_e668328a",
+  "experiment": "pilot",
+  "mode": "real",
+  "scale": "small",
+  "seed": 42,
+  "tasks": 2,
+  "duration_seconds": 120
+}

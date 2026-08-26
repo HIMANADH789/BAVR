@@ -14,6 +14,9 @@ def _fake_req(query, cycle=0):
     class FakeReq:
         task: object = None
         cycle: int = 0
+        context: object = None
+        messages: tuple = ()
+        control: object = None
     return FakeReq(task=query, cycle=cycle)
 
 

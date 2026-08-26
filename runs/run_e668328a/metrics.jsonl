@@ -1,0 +1,2 @@
+{"metric": "task_result", "task_id": "NEXORA_001", "system": "B0", "duration": 0.001, "agent_calls": 0, "accepted": false}
+{"metric": "task_result", "task_id": "NEXORA_001", "system": "B5", "duration": 844.808, "agent_calls": 66, "accepted": false}

@@ -1,0 +1,29 @@
+{
+  "completed_pairs": [
+    [
+      "NEXORA_002",
+      "B0"
+    ],
+    [
+      "NEXORA_001",
+      "B0"
+    ],
+    [
+      "NEXORA_002",
+      "B5"
+    ],
+    [
+      "NEXORA_001",
+      "B5"
+    ],
+    [
+      "NEXORA_002",
+      "B6"
+    ],
+    [
+      "NEXORA_001",
+      "B6"
+    ]
+  ],
+  "total_completed": 6
+}

@@ -1,0 +1,13 @@
+{
+  "run_id": "run_173c0fe5",
+  "status": "COMPLETED",
+  "experiment": "pilot",
+  "mode": "mock",
+  "tasks_total": 2,
+  "tasks_completed": 6,
+  "current_experiment": "DONE",
+  "provider_calls": 268,
+  "total_duration_seconds": 0.45,
+  "estimated_completion": "COMPLETED",
+  "last_update": "2026-08-26T17:27:48.702810+00:00"
+}
