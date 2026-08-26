@@ -61,6 +61,16 @@ Controlled deterministic experiments in `tests/experiments/`:
 | Series 0 | Correctness and determinism | ✅ COMPLETE | No unnecessary revision. Deterministic. |
 | Series 1 | Revision strategy comparison | ✅ COMPLETE | Frontier detection beats SimpleRetry (100% vs 50% on wrong-type tasks) |
 | Series 2 | Communication mode comparison | ✅ COMPLETE | Communication causally necessary (0%→85%). Security boundary enforced. |
+| Series 3 | Evidence frontier scheduling | ✅ COMPLETE | Frontier-driven selection reaches 100% precision/recall on deterministic scenarios |
+| Series 4 | Security policy stress | ✅ COMPLETE | Deterministic policy bypass rate is 0% |
+| Series 5 | Exposure budget trade-off | ✅ COMPLETE | Completion is monotonic across deterministic budgets |
+| Series 6 | Evidence lifecycle | ✅ COMPLETE | Expired and revoked evidence cannot satisfy the frontier |
+| Series 7 | Influence-aware retraction | ✅ COMPLETE | Revocation reopens the frontier and preserves unrelated influence |
+| Series 8 | Outer versus inner BAVR | ✅ COMPLETE | Inner execution is isolated and measurable |
+| Series 9 | Control fusion | ✅ COMPLETE | Combined control selects the union of security and BAVR signals |
+| Series 10 | Scaling measurements | ✅ COMPLETE | Source-mapped scheduler work remains precise across 2–20 agents |
+| Series 11 | Mock stochasticity | ✅ COMPLETE | Seeded mock runs expose trajectory variation |
+| Series 12 | Security attack suite | ✅ COMPLETE | Deterministic attack bypass rate is 0% |
 
 Run experiments:
 ```bash
@@ -107,11 +117,21 @@ bavr/venv/Scripts/python -m pytest --import-mode=importlib -v
 │   ├── test_bavr_agents/          #   175 agent tests
 │   ├── test_security_bounded_bavr/ #  155 security tests
 │   ├── baselines/                 #   comparison architectures (SinglePass, SimpleRetry, AllAgentRevision)
-│   └── experiments/               #   scientific experiments (Series 0-2)
+│   └── experiments/               #   scientific experiments (Series 0-12)
 │       ├── common/                #     shared utilities (metrics, reporting, tasks)
 │       ├── series_0/              #     deterministic reference
 │       ├── series_1/              #     revision strategy comparison
-│       └── series_2/              #     communication mode comparison
+│       ├── series_2/              #     communication mode comparison
+│       ├── series_3/              #     evidence frontier scheduling
+│       ├── series_4/              #     security policy stress
+│       ├── series_5/              #     exposure budget
+│       ├── series_6/              #     evidence lifecycle
+│       ├── series_7/              #     influence retraction
+│       ├── series_8/              #     outer versus inner BAVR
+│       ├── series_9/              #     control fusion
+│       ├── series_10/             #     scaling
+│       ├── series_11/             #     mock stochasticity
+│       └── series_12/             #     attack suite
 ├── .env                           # environment config (git-ignored)
 ├── .env.example                   # environment template
 ├── .gitignore                     # git ignore rules
@@ -122,7 +142,7 @@ bavr/venv/Scripts/python -m pytest --import-mode=importlib -v
 ## Running Tests
 
 ```bash
-# Run all 498 tests from project root
+# Run all tests from project root
 bavr/venv/Scripts/python -m pytest --import-mode=importlib -v
 
 # Run tests for a specific package

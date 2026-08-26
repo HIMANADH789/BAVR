@@ -46,3 +46,40 @@ class MockReasoningBackend(ReasoningBackend):
             usage={"prompt_tokens": 0, "completion_tokens": 0},
             finish_reason="stop",
         )
+
+
+class StochasticMockReasoningBackend(MockReasoningBackend):
+    """A mock backend that injects random latency, failures, and retries.
+    
+    Used to simulate provider instability in tests.
+    """
+    
+    def __init__(
+        self,
+        default_response: str = "Mock response",
+        response_fn: Callable[[ReasoningRequest], str] | None = None,
+        responses: list[str] | None = None,
+        seed: int = 42,
+        failure_rate: float = 0.1,
+        latency_mean: float = 0.5,
+        latency_std: float = 0.2,
+    ) -> None:
+        super().__init__(default_response, response_fn, responses)
+        import random
+        self._rng = random.Random(seed)
+        self.failure_rate = failure_rate
+        self.latency_mean = latency_mean
+        self.latency_std = latency_std
+        
+    def generate(self, request: ReasoningRequest) -> ReasoningResult:
+        import time
+        # Simulate latency
+        latency = max(0.01, self._rng.gauss(self.latency_mean, self.latency_std))
+        time.sleep(latency)
+        
+        # Simulate failures
+        if self._rng.random() < self.failure_rate:
+            from bavr_agents.backends.providers import ProviderRequestError
+            raise ProviderRequestError("Simulated stochastic failure")
+            
+        return super().generate(request)

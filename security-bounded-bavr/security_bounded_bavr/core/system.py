@@ -323,6 +323,10 @@ class SecurityBoundedBAVR:
 
                 if decision.decision == SecurityDecisionType.ACCEPT:
                     executed_proposals.append(proposal)
+                    self._security_evaluator.approve_cost(
+                        decision.exposure_cost,
+                        node_id=proposal.node_id,
+                    )
                     result.retrieval_calls += 1
                     result.total_retrieval_calls += 1
                 elif decision.decision == SecurityDecisionType.REJECT:
@@ -337,6 +341,10 @@ class SecurityBoundedBAVR:
                     result.transformed_actions += 1
                     if decision.transformed_action:
                         executed_proposals.append(decision.transformed_action)
+                        self._security_evaluator.approve_cost(
+                            decision.exposure_cost,
+                            node_id=decision.transformed_action.node_id,
+                        )
 
             # ----------------------------------------------------------
             # 6. EXECUTE AUTHORIZED RETRIEVAL

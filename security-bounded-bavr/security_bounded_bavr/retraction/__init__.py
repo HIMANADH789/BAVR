@@ -53,13 +53,19 @@ class RetractionEngine:
                         invalidated.append(eid)
         result.affected_state_ids = invalidated
 
-        # 5. Update frontier: reopen requirements satisfied only by revoked evidence
+        # 5. Recompute frontier support after invalidation.
         verified = self._registry.get_verified()
-        reopened = self._frontier.update(verified)
-        # If verified count dropped, some requirements may need reopening
-        # For simplicity: re-check all unresolved against current verified
-        unresolved = [r for r in self._frontier.requirements
-                      if self._frontier.snapshot().get(r.requirement_id, 1) == 1]
+        self._frontier.update(verified)
+        reopened = [
+            requirement.requirement_id
+            for requirement in self._frontier.requirements
+            if not any(
+                evidence.is_usable
+                and self._frontier._support_checker(requirement, evidence)
+                for evidence in verified
+            )
+        ]
+        self._frontier.reopen(reopened)
 
         result.propagated_influence = len(affected)
         result.recomputation_required = len(affected) > 0 or len(invalidated) > 0

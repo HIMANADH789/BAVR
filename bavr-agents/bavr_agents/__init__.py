@@ -43,6 +43,8 @@ from bavr_agents.agents.llm import LLMAgent
 from bavr_agents.backends.base import ReasoningBackend
 from bavr_agents.backends.types import ReasoningRequest, ReasoningResult
 from bavr_agents.backends.mock import MockReasoningBackend
+from bavr_agents.backends.providers import GeminiBackend, GroqBackend, OpenRouterBackend, backend_from_env, build_agent_backends_from_env
+from bavr_agents.backends.rate_limit import ProviderRateLimiter, ProviderRatePolicy
 from bavr_agents.memory.working import WorkingMemory
 from bavr_agents.communication.router import CommunicationRouter
 from bavr_agents.orchestration.scheduler import (
@@ -80,6 +82,13 @@ __all__ = [
     "ReasoningRequest",
     "ReasoningResult",
     "MockReasoningBackend",
+    "GeminiBackend",
+    "GroqBackend",
+    "OpenRouterBackend",
+    "backend_from_env",
+    "build_agent_backends_from_env",
+    "ProviderRateLimiter",
+    "ProviderRatePolicy",
     "BackendCapabilities",
     "CapabilityError",
     # Memory

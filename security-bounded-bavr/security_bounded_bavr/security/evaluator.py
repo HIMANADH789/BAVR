@@ -36,9 +36,9 @@ class SecurityEvaluator:
 
         return decision
 
-    def approve_cost(self, cost: float) -> None:
+    def approve_cost(self, cost: float, node_id: str | None = None) -> None:
         if self._budget is not None:
-            self._budget.deduct(cost)
+            self._budget.deduct(cost, node_id=node_id)
 
     def evaluate_propagation(self, packet: Any) -> SecurityDecision:
         return self._policy.evaluate_propagation(packet)

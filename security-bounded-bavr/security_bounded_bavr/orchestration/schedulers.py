@@ -72,6 +72,9 @@ class FrontierDrivenScheduler(SecurityRevisionScheduler):
                     selected.add(aid)
                     break
 
+        if frontier.requirements and frontier.is_satisfied and not selected:
+            return []
+
         # 3. If no specific agents selected, select all (fallback)
         if not selected:
             selected = set(agent_ids)

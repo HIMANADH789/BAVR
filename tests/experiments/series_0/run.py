@@ -24,7 +24,11 @@ def main():
 
     from tests.experiments.series_0.experiment import run_series_0
     summary = run_series_0(seed=args.seed, repetitions=args.repetitions, output_dir=args.output)
-    print(f"\n  Hypothesis status: {'SUPPORTED' if summary['deterministic'] else 'NOT SUPPORTED'}")
+    deterministic = (
+        summary["case_0a_deterministic"]
+        and summary["case_0b_deterministic"]
+    )
+    print(f"\n  Hypothesis status: {'SUPPORTED' if deterministic else 'NOT SUPPORTED'}")
 
 
 if __name__ == "__main__":

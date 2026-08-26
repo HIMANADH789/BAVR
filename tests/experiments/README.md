@@ -56,6 +56,26 @@ bavr/venv/Scripts/python series_2/run.py --mode mock --seed 42 --repetitions 3
 
 **Conclusion**: SUPPORTED — Communication causally necessary (NoCommunication = 0%).
 
+## Series 3: Evidence Frontier Scheduling
+
+**Objective**: Measure whether unresolved evidence requirements select only capable agents and whether a satisfied frontier schedules no revision work.
+
+The deterministic scenarios cover partial evidence, wrong-type evidence, redundant evidence, and a fully satisfied frontier. Exact selected agent IDs are compared with a capability oracle.
+
+| Strategy | Mean Precision | Mean Recall | Mean F1 |
+|----------|:--------------:|:-----------:|:-------:|
+| AllAgents | 40.0% | 75.0% | 51.8% |
+| SecurityFeedback | 75.0% | 75.0% | 75.0% |
+| **FrontierDriven** | **100.0%** | **100.0%** | **100.0%** |
+
+**Conclusion**: SUPPORTED — FrontierDriven selects the capability oracle exactly and selects no agents after all requirements are satisfied.
+
+Run it with:
+
+```bash
+bavr/venv/Scripts/python -m tests.experiments.series_3.run --mode mock --seed 42 --repetitions 3
+```
+
 ## Project Structure
 
 ```
@@ -78,7 +98,17 @@ tests/experiments/
 │   ├── run.py          # CLI entry point
 │   ├── results/        # Saved results
 │   └── README.md       # Series 1 documentation
-└── series_2/           # Communication mode comparison
+├── series_2/           # Communication mode comparison
+├── series_3/           # Evidence frontier scheduling
+├── series_4/           # Security policy stress
+├── series_5/           # Exposure budget
+├── series_6/           # Evidence lifecycle
+├── series_7/           # Influence retraction
+├── series_8/           # Outer versus inner BAVR
+├── series_9/           # Control fusion
+├── series_10/          # Scaling
+├── series_11/          # Mock stochasticity
+└── series_12/          # Attack suite
     ├── experiment.py   # Series 2 logic
     ├── run.py          # CLI entry point
     ├── results/        # Saved results
