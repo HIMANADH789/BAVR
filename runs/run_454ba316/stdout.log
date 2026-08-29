@@ -1,0 +1,32 @@
+[2026-08-29T06:22:22.519144+00:00] Starting run run_454ba316 (full mode=real)
+Loaded 288 items, 30 tasks
+Running 5 tasks
+Built environment: 7 agents, 6 nodes
+Built BAVR engine for B6
+Resuming: 24 task-baseline pairs already completed
+  [25/40] NEXORA_004 × B0 [OK] 38.38s (calls=7, accepted=False)
+  [26/40] NEXORA_004 × B1 [OK] 6.41s (calls=1, accepted=True)
+  [27/40] NEXORA_004 × B2 [OK] 9.56s (calls=2, accepted=True)
+  [28/40] NEXORA_004 × B3 [OK] 93.40s (calls=11, accepted=False)
+  [29/40] NEXORA_004 × B4 [OK] 2.77s (calls=0, accepted=False)
+  [30/40] NEXORA_004 × B5 [OK] 452.60s (calls=66, accepted=False)
+  [31/40] NEXORA_004 × B6 [OK] 576.90s (calls=67, accepted=False)
+  [32/40] NEXORA_004 × B7 [OK] 622.47s (calls=77, accepted=False)
+  [33/40] NEXORA_005 × B0 [OK] 58.75s (calls=7, accepted=False)
+  [34/40] NEXORA_005 × B1 [OK] 21.72s (calls=2, accepted=True)
+  [35/40] NEXORA_005 × B2 [OK] 13.42s (calls=2, accepted=True)
+  [36/40] NEXORA_005 × B3 [OK] 74.57s (calls=11, accepted=False)
+  [37/40] NEXORA_005 × B4 [OK] 232.43s (calls=35, accepted=False)
+  [38/40] NEXORA_005 × B5 [OK] 30.07s (calls=7, accepted=False)
+  [39/40] NEXORA_005 × B6 [OK] 29.41s (calls=7, accepted=False)
+  [40/40] NEXORA_005 × B7 [OK] 58.72s (calls=7, accepted=False)
+
+============================================================
+Run run_454ba316 completed in 2353.8s
+  Total pairs: 40
+  Accepted: 10/40
+  Avg duration: 287.53s
+  Results: runs\run_454ba316\results.jsonl
+  Summary: runs\run_454ba316\summary.json
+  Status: runs\run_454ba316\status.json
+============================================================

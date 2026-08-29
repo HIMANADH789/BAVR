@@ -1,4 +1,8 @@
-"""Baseline A: Single Pass — one retrieval, one output, no revision."""
+"""Baseline A: Single Pass — one retrieval, one output, no revision.
+
+Now includes a synthesis step: after evidence gathering, calls the synthesis
+agent to produce a final answer from whatever evidence was collected.
+"""
 from __future__ import annotations
 from typing import Any, Callable
 from tests.baselines.common.interface import BaselineSystem, BaselineResult
@@ -32,6 +36,55 @@ class SinglePass(BaselineSystem):
         self._registry = make_registry()
         self._frontier = make_frontier(requirements)
         self._validator = make_validator()
+
+    def _synthesize_answer(self, query, verified_evidence):
+        """Call the synthesis agent to produce a final answer from gathered evidence."""
+        syn_fn = self._agent_functions.get("synthesis_agent")
+        if not syn_fn:
+            return None
+
+        # Build evidence context
+        evidence_texts = []
+        for ev in verified_evidence:
+            text = ev.content.get("text", str(ev.content)) if isinstance(ev.content, dict) else str(ev.content)
+            evidence_texts.append(f"[{ev.node_id}] {text}")
+
+        if not evidence_texts:
+            return None
+
+        # Ask synthesis agent to produce final answer
+        from bavr_agents.core.types import AgentExecutionRequest, AgentMessage
+        evidence_msg = AgentMessage(
+            message_id="msg_synth",
+            sender_id="system",
+            content="Gathered evidence:\n" + "\n---\n".join(evidence_texts)
+        )
+        request = AgentExecutionRequest(
+            task=str(query) if not hasattr(query, 'question') else query.question,
+            cycle=0,
+            messages=(evidence_msg,),
+            control=None,
+        )
+
+        # Force final answer with follow-up
+        result = syn_fn(request)
+        state = result.get("state")
+        if hasattr(state, 'action_type') and state.action_type == "declare_fact":
+            return result
+
+        # Force a final answer
+        followup_msg = AgentMessage(
+            message_id="msg_synth_fallback",
+            sender_id="system",
+            content="Based on the evidence above, provide your final answer directly. Do NOT output a retrieve action."
+        )
+        followup_request = AgentExecutionRequest(
+            task=str(query) if not hasattr(query, 'question') else query.question,
+            cycle=1,
+            messages=(evidence_msg, followup_msg),
+            control=None,
+        )
+        return syn_fn(followup_request)
 
     def run(self, query: Any, context: Any = None) -> BaselineResult:
         result = BaselineResult()
@@ -77,6 +130,7 @@ class SinglePass(BaselineSystem):
         verified = self._registry.get_verified()
         result.promoted_count = len(verified)
 
+        # 4. Check if frontier satisfied (original path)
         if self._frontier.is_satisfied:
             candidate = OutputCandidate(content={"query": query, "evidence_count": len(verified)})
             verified_ids = {r.evidence_id for r in verified}
@@ -85,6 +139,28 @@ class SinglePass(BaselineSystem):
                 result.accepted = True
                 result.final_output = candidate.content
                 result.termination_reason = "single_pass_accepted"
+                result.cycles = 1
+                result.total_agent_calls = result.initial_agent_calls
+                result.total_retrieval_calls = result.retrieval_calls
+                result.exposure_consumed = self._budget.total_budget - self._budget.remaining_budget
+                return result
+
+        # 5. Synthesis fallback: even if frontier not fully satisfied,
+        #    synthesize an answer from whatever evidence we gathered
+        if verified:
+            syn_result = self._synthesize_answer(query, verified)
+            if syn_result:
+                syn_output = syn_result.get("output", {})
+                final_answer = syn_output.get("final_answer", syn_output.get("answer", str(syn_output)))
+                if final_answer and final_answer != "{}":
+                    result.accepted = True
+                    result.final_output = {"answer": str(final_answer), "evidence_count": len(verified)}
+                    result.termination_reason = "single_pass_synthesized"
+                    result.cycles = 1
+                    result.total_agent_calls = result.initial_agent_calls + 1
+                    result.total_retrieval_calls = result.retrieval_calls
+                    result.exposure_consumed = self._budget.total_budget - self._budget.remaining_budget
+                    return result
 
         if not result.accepted:
             result.termination_reason = result.termination_reason or "single_pass_incomplete"

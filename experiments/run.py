@@ -129,15 +129,41 @@ def build_shared_env(items, tasks, agent_ids, limiter_factory):
     # Build domain agents
     agents = build_nexora_agents(agent_ids, limiter_factory)
 
-    # Build retrievers (shared across all baselines)
-    retrievers = {
-        "hybrid": HybridRetriever(items),
-        "lexical": LexicalRetriever(items),
-        "dense": DenseRetriever(items),
-    }
+    # Build retrievers keyed by node_id (baselines look up by proposal.node_id)
+    # Each node gets a HybridRetriever wrapped in a RetrievalBackend adapter
+    from security_bounded_bavr.nodes.node import RetrievalBackend as _RB
+
+    class _RetrieverAdapter(_RB):
+        """Adapts HybridRetriever to both RetrievalBackend.retrieve() and direct .search()."""
+        def __init__(self, hybrid: HybridRetriever):
+            self._hybrid = hybrid
+
+        def retrieve(self, node_id, operation, query, filters=None):
+            allowed = {node_id}
+            results = self._hybrid.search(str(query), top_k=10, allowed_nodes=allowed)
+            return [{
+                "item_id": r.item_id,
+                "node_id": r.node_id,
+                "score": r.score,
+                "source_type": r.source_type,
+                "provenance": r.provenance,
+                "text": getattr(r, "text", ""),
+            } for r in results]
+
+        def search(self, query, top_k=5, allowed_nodes=None):
+            """Direct search interface for B1/B2 baselines."""
+            return self._hybrid.search(query, top_k=top_k, allowed_nodes=allowed_nodes)
+
+    node_ids = ["finance", "hr", "engineering", "sales", "legal", "security"]
+    # Shared hybrid retriever instance for all nodes
+    _shared_hybrid = HybridRetriever(items)
+    retrievers = {nid: _RetrieverAdapter(_shared_hybrid) for nid in node_ids}
+    # Also keep type-keyed retrievers for B1/B2
+    retrievers["hybrid"] = _RetrieverAdapter(_shared_hybrid)
+    retrievers["lexical"] = _RetrieverAdapter(HybridRetriever(items))
+    retrievers["dense"] = _RetrieverAdapter(HybridRetriever(items))
 
     # Build nodes (one per domain)
-    node_ids = ["finance", "hr", "engineering", "sales", "legal", "security"]
     nodes = [NodeConfig(node_id=nid) for nid in node_ids]
 
     # Agent configs for SecurityBoundedBAVR
@@ -235,13 +261,56 @@ def build_security_bounded_kwargs(env, bavr_engine=None, state_encoder=None):
         inner_execution_mode=InnerExecutionMode.PER_OUTER_CYCLE if bavr_engine else InnerExecutionMode.DISABLED,
     )
 
-    # Build agent_functions from domain agents
+    # Build agent_functions from domain agents that return SecurityActionProposal instances
+    from security_bounded_bavr.core.types import SecurityActionProposal as SAP
+    import uuid as _uuid
     agent_functions = {}
     for aid, agent in env["agent_dict"].items():
-        def make_fn(a):
+        def make_fn(a, _aid=aid):
             def fn(req):
                 result = a.act(req)
-                return {"output": result.output, "state": result.state, "cycle": req.cycle}
+                state = result.state
+                # state may be a dict from DomainLLMAgent.parse_result
+                if isinstance(state, str):
+                    import re as _re, json as _json
+                    try:
+                        match = _re.search(r"```(?:json)?\\s*(.*?)\\s*```", state, _re.DOTALL)
+                        if match:
+                            state = _json.loads(match.group(1))
+                        else:
+                            start = state.find("{")
+                            end = state.rfind("}")
+                            if start != -1 and end > -1 and end > start:
+                                state = _json.loads(state[start:end+1])
+                            else:
+                                state = {}
+                    except Exception:
+                        state = {}
+                if not isinstance(state, dict):
+                    state = {}
+                # Ensure parameters and metadata are always dicts
+                params = state.get("parameters", {})
+                if not isinstance(params, dict):
+                    params = {}
+                meta = state.get("metadata", {})
+                if not isinstance(meta, dict):
+                    meta = {}
+                # Ensure query is always set in parameters (used by SecurityBoundedBAVR retrieval)
+                if "query" not in params or not params["query"]:
+                    params["query"] = str(getattr(req, 'task', '') or '')
+                # Convert to SecurityActionProposal
+                proposal = SAP(
+                    action_id=state.get("action_id", f"act_{_uuid.uuid4().hex[:8]}"),
+                    agent_id=state.get("agent_id", _aid),
+                    node_id=state.get("node_id", _aid.replace("_agent", "")),
+                    action_type=state.get("action_type", "retrieve"),
+                    target=state.get("target", ""),
+                    parameters=params,
+                    purpose=state.get("purpose", state.get("reason", "")),
+                    requested_scope=state.get("requested_scope", "read"),
+                    metadata=meta,
+                )
+                return {"output": {"proposals": [proposal]}, "state": proposal}
             return fn
         agent_functions[aid] = make_fn(agent)
 
@@ -267,14 +336,14 @@ def build_security_bounded_kwargs(env, bavr_engine=None, state_encoder=None):
 # Build agent_functions for deterministic baselines (B0, B3, B4)
 # ---------------------------------------------------------------------------
 def build_deterministic_agent_functions(env):
-    """Build agent_functions that produce SecurityActionProposal-compatible dicts."""
+    """Build agent_functions that produce SecurityActionProposal instances."""
     import uuid
+    from security_bounded_bavr.core.types import SecurityActionProposal as SAP
     agent_functions = {}
     for aid, agent in env["agent_dict"].items():
         def make_fn(a, agent_id):
             def fn(req):
                 result = a.act(req)
-                # Extract structured state
                 state = result.state
                 if isinstance(state, str):
                     import re, json
@@ -288,26 +357,32 @@ def build_deterministic_agent_functions(env):
                             if start != -1 and end != -1 and end > start:
                                 state = json.loads(state[start:end+1])
                             else:
-                                state = {"action_type": "retrieve", "parameters": {"query": str(req.task)}, "reason": "default"}
+                                state = {}
                     except Exception:
-                        state = {"action_type": "retrieve", "parameters": {"query": str(req.task)}, "reason": "default"}
-
+                        state = {}
                 if not isinstance(state, dict):
-                    state = {"action_type": "retrieve", "parameters": {"query": str(req.task)}, "reason": "default"}
-
-                # Ensure it has all required fields for SecurityActionProposal
-                proposal = {
-                    "action_id": state.get("action_id", f"act_{uuid.uuid4().hex[:8]}"),
-                    "agent_id": state.get("agent_id", agent_id),
-                    "node_id": state.get("node_id", agent_id.replace("_agent", "")),
-                    "action_type": state.get("action_type", "retrieve"),
-                    "target": state.get("target", ""),
-                    "parameters": state.get("parameters", {}),
-                    "purpose": state.get("purpose", state.get("reason", "")),
-                    "requested_scope": state.get("requested_scope", "read"),
-                    "metadata": state.get("metadata", {}),
-                }
-
+                    state = {}
+                # Ensure parameters and metadata are always dicts
+                params = state.get("parameters", {})
+                if not isinstance(params, dict):
+                    params = {}
+                meta = state.get("metadata", {})
+                if not isinstance(meta, dict):
+                    meta = {}
+                # Ensure query is always set in parameters
+                if "query" not in params or not params["query"]:
+                    params["query"] = str(getattr(req, 'task', '') or '')
+                proposal = SAP(
+                    action_id=state.get("action_id", f"act_{uuid.uuid4().hex[:8]}"),
+                    agent_id=state.get("agent_id", agent_id),
+                    node_id=state.get("node_id", agent_id.replace("_agent", "")),
+                    action_type=state.get("action_type", "retrieve"),
+                    target=state.get("target", ""),
+                    parameters=params,
+                    purpose=state.get("purpose", state.get("reason", "")),
+                    requested_scope=state.get("requested_scope", "read"),
+                    metadata=meta,
+                )
                 return {"output": {"proposals": [proposal]}, "state": proposal}
             return fn
         agent_functions[aid] = make_fn(agent, aid)
@@ -465,6 +540,10 @@ def main():
 
     # Set LLM mode in environment
     os.environ["LLM_MODE"] = args.mode
+    # Increase retries and backoff for real LLM runs to handle rate limits
+    if args.mode == "real":
+        os.environ.setdefault("LLM_MAX_RETRIES", "5")
+        os.environ.setdefault("LLM_BACKOFF_SECONDS", "5.0")
 
     # -----------------------------------------------------------------------
     # Background detach
@@ -686,6 +765,9 @@ def main():
             all_results.append(result_dict)
             completed_pairs.add(pair_key)
             completed_count += 1
+
+            # Brief delay between pairs to avoid rate-limit bursts
+            time.sleep(2.0)
 
             # Write results immediately (per-task persistence)
             with open(results_path, "a") as f:

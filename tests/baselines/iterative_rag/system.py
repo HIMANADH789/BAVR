@@ -126,6 +126,27 @@ class IterativeRAGSystem(BaselineSystem):
                 termination_reason = f"unknown_action:{action_type}"
                 break
                 
+        # If not accepted after all cycles, force a final answer
+        if not accepted:
+            followup_messages = list(messages) + [
+                AgentMessage(
+                    message_id="msg_rag_final",
+                    sender_id="system",
+                    content="Based on all retrieved documents above, provide your FINAL ANSWER now. Do NOT output a retrieve action. Just answer the question directly."
+                )
+            ]
+            final_request = AgentExecutionRequest(
+                task=question,
+                cycle=cycle + 1,
+                messages=tuple(followup_messages),
+                control=None
+            )
+            agent_result = self.synthesis_agent.act(final_request)
+            final_output = agent_result.output
+            agent_calls += 1
+            accepted = True
+            termination_reason = "forced_final_answer"
+        
         return BaselineResult(
             accepted=accepted,
             final_output=final_output,

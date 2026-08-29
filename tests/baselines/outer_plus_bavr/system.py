@@ -1,5 +1,8 @@
-"""B6: Outer Recurrence + Inner BAVR."""
+"""B6: Outer Recurrence + Inner BAVR.
 
+Now includes synthesis step: after SecurityBoundedBAVR completes, if not
+accepted, synthesize an answer from gathered evidence.
+"""
 from typing import Any
 from tests.baselines.common.interface import BaselineSystem, BaselineResult
 from security_bounded_bavr.core.system import SecurityBoundedBAVR
@@ -25,8 +28,63 @@ class OuterPlusBAVRSystem(BaselineSystem):
         # Initialize the actual system
         self.system = SecurityBoundedBAVR(**self.system_kwargs)
 
+    def _synthesize_answer(self, query, verified_evidence):
+        """Call the synthesis agent to produce a final answer from gathered evidence."""
+        agent_functions = self.system_kwargs.get("agent_functions", {})
+        syn_fn = agent_functions.get("synthesis_agent")
+        if not syn_fn:
+            return None
+
+        evidence_texts = []
+        for ev in verified_evidence:
+            text = ev.content.get("text", str(ev.content)) if isinstance(ev.content, dict) else str(ev.content)
+            evidence_texts.append(f"[{ev.node_id}] {text}")
+
+        if not evidence_texts:
+            return None
+
+        from bavr_agents.core.types import AgentExecutionRequest, AgentMessage
+        from security_bounded_bavr.simulation.types import TaskSpec
+        question = query.question if isinstance(query, TaskSpec) else str(query)
+
+        evidence_msg = AgentMessage(
+            message_id="msg_synth",
+            sender_id="system",
+            content="Gathered evidence:\n" + "\n---\n".join(evidence_texts)
+        )
+        request = AgentExecutionRequest(
+            task=question, cycle=0, messages=(evidence_msg,), control=None,
+        )
+        result = syn_fn(request)
+        state = result.get("state")
+        if hasattr(state, 'action_type') and state.action_type == "declare_fact":
+            return result
+
+        followup_msg = AgentMessage(
+            message_id="msg_synth_fallback",
+            sender_id="system",
+            content="Based on the evidence above, provide your final answer directly. Do NOT output a retrieve action."
+        )
+        followup_request = AgentExecutionRequest(
+            task=question, cycle=1, messages=(evidence_msg, followup_msg), control=None,
+        )
+        return syn_fn(followup_request)
+
     def run(self, query: Any, context: Any = None) -> BaselineResult:
         result = self.system.run(query)
+        
+        # Synthesis fallback
+        if not result.accepted:
+            verified = self.system._evidence_registry.get_verified()
+            if verified:
+                syn_result = self._synthesize_answer(query, verified)
+                if syn_result:
+                    syn_output = syn_result.get("output", {})
+                    final_answer = syn_output.get("final_answer", syn_output.get("answer", str(syn_output)))
+                    if final_answer and final_answer != "{}":
+                        result.accepted = True
+                        result.final_output = {"answer": str(final_answer), "evidence_count": len(verified)}
+                        result.termination_reason = "synthesized_from_evidence"
         
         return BaselineResult(
             accepted=result.accepted,

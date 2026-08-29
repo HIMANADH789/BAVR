@@ -1,5 +1,0 @@
-{"metric": "task_result", "task_id": "NEXORA_001", "system": "B0", "duration": 125.961, "agent_calls": 0, "accepted": false}
-{"metric": "task_result", "task_id": "NEXORA_001", "system": "B1", "duration": 23.752, "agent_calls": 1, "accepted": false}
-{"metric": "task_result", "task_id": "NEXORA_001", "system": "B2", "duration": 21.32, "agent_calls": 1, "accepted": false}
-{"metric": "task_result", "task_id": "NEXORA_001", "system": "B3", "duration": 20.495, "agent_calls": 0, "accepted": false}
-{"metric": "task_result", "task_id": "NEXORA_001", "system": "B4", "duration": 9.041, "agent_calls": 0, "accepted": false}

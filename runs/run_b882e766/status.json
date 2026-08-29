@@ -1,0 +1,13 @@
+{
+  "run_id": "run_b882e766",
+  "status": "COMPLETED",
+  "experiment": "full",
+  "mode": "mock",
+  "tasks_total": 5,
+  "tasks_completed": 40,
+  "current_experiment": "DONE",
+  "provider_calls": 444,
+  "total_duration_seconds": 80.37,
+  "estimated_completion": "COMPLETED",
+  "last_update": "2026-08-29T07:41:07.755112+00:00"
+}

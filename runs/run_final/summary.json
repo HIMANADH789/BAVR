@@ -1,0 +1,30 @@
+{
+  "run_id": "run_final",
+  "status": "COMPLETED",
+  "total_pairs": 40,
+  "accepted": 10,
+  "avg_duration": 129.292,
+  "total_duration": 2267.8,
+  "call_counter": {
+    "total": 364,
+    "success": 364,
+    "error": 0
+  },
+  "baselines": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7"
+  ],
+  "tasks": [
+    "NEXORA_001",
+    "NEXORA_002",
+    "NEXORA_003",
+    "NEXORA_004",
+    "NEXORA_005"
+  ]
+}

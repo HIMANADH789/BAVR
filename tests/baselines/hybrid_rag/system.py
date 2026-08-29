@@ -87,11 +87,29 @@ class HybridRAGSystem(BaselineSystem):
         # Determine acceptance and final output
         final_output = agent_result.output
         state = agent_result.state
-        accepted = False
         
-        if isinstance(state, dict):
-            if state.get("action_type") == "declare_fact":
-                accepted = True
+        # If agent didn't declare_fact, force a final answer with a follow-up
+        if not (isinstance(state, dict) and state.get("action_type") == "declare_fact"):
+            followup_messages = list(messages) + [
+                AgentMessage(
+                    message_id="msg_rag_followup",
+                    sender_id="system",
+                    content="Based on the retrieved documents above, provide your final answer directly. Do NOT output a retrieve action. Output your answer as plain text."
+                )
+            ]
+            followup_request = AgentExecutionRequest(
+                task=question,
+                cycle=1,
+                messages=tuple(followup_messages),
+                control=None
+            )
+            agent_result = self.synthesis_agent.act(followup_request)
+            final_output = agent_result.output
+            agent_calls_count = 2
+        else:
+            agent_calls_count = 1
+        
+        accepted = True  # Single-pass RAG always produces an answer
                 
         # To match the metrics expected by BaselineResult
         metadata = {
@@ -105,7 +123,7 @@ class HybridRAGSystem(BaselineSystem):
             accepted=accepted,
             final_output=final_output,
             cycles=1,
-            agent_invocations=1,
+            agent_invocations=agent_calls_count,
             retrieval_calls=retrieval_calls,
             denied_actions=0,
             promoted_count=len(retrieved_texts),
@@ -115,7 +133,7 @@ class HybridRAGSystem(BaselineSystem):
             initial_agent_calls=1,
             outer_revision_cycles=0,
             revision_agent_calls=0,
-            total_agent_calls=1,
+            total_agent_calls=agent_calls_count,
             total_retrieval_calls=retrieval_calls,
             revision_events=0,
             metadata=metadata

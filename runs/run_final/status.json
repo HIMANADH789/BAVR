@@ -1,0 +1,13 @@
+{
+  "run_id": "run_final",
+  "status": "COMPLETED",
+  "experiment": "full",
+  "mode": "real",
+  "tasks_total": 5,
+  "tasks_completed": 40,
+  "current_experiment": "DONE",
+  "provider_calls": 364,
+  "total_duration_seconds": 2267.8,
+  "estimated_completion": "COMPLETED",
+  "last_update": "2026-08-29T10:37:27.396507+00:00"
+}

@@ -1,4 +1,8 @@
-"""Baseline C: All-Agent Revision — rerun ALL agents every cycle."""
+"""Baseline C: All-Agent Revision — rerun ALL agents every cycle.
+
+Now includes synthesis step: after evidence gathering, calls the synthesis
+agent to produce a final answer from whatever evidence was collected.
+"""
 from __future__ import annotations
 from typing import Any
 from tests.baselines.common.interface import BaselineSystem, BaselineResult
@@ -33,6 +37,75 @@ class AllAgentRevision(BaselineSystem):
         self._registry = make_registry()
         self._frontier = make_frontier(requirements)
         self._validator = make_validator()
+
+    def _synthesize_answer(self, query, verified_evidence):
+        """Call the synthesis agent to produce a final answer from gathered evidence."""
+        syn_fn = self._agent_functions.get("synthesis_agent")
+        if not syn_fn:
+            return None
+
+        evidence_texts = []
+        for ev in verified_evidence:
+            text = ev.content.get("text", str(ev.content)) if isinstance(ev.content, dict) else str(ev.content)
+            evidence_texts.append(f"[{ev.node_id}] {text}")
+
+        if not evidence_texts:
+            return None
+
+        from bavr_agents.core.types import AgentExecutionRequest, AgentMessage
+        evidence_msg = AgentMessage(
+            message_id="msg_synth",
+            sender_id="system",
+            content="Gathered evidence:\n" + "\n---\n".join(evidence_texts)
+        )
+        request = AgentExecutionRequest(
+            task=str(query) if not hasattr(query, 'question') else query.question,
+            cycle=0,
+            messages=(evidence_msg,),
+            control=None,
+        )
+        result = syn_fn(request)
+        state = result.get("state")
+        if hasattr(state, 'action_type') and state.action_type == "declare_fact":
+            return result
+
+        followup_msg = AgentMessage(
+            message_id="msg_synth_fallback",
+            sender_id="system",
+            content="Based on the evidence above, provide your final answer directly. Do NOT output a retrieve action."
+        )
+        followup_request = AgentExecutionRequest(
+            task=str(query) if not hasattr(query, 'question') else query.question,
+            cycle=1,
+            messages=(evidence_msg, followup_msg),
+            control=None,
+        )
+        return syn_fn(followup_request)
+
+    def _check_acceptance(self, query, verified, result):
+        """Check frontier satisfaction or synthesize answer from evidence."""
+        if self._frontier.is_satisfied:
+            candidate = OutputCandidate(content={"query": query, "evidence_count": len(verified)})
+            verified_ids = {r.evidence_id for r in verified}
+            verifier = OutputVerifier(require_grounding=False)
+            if verifier.verify(candidate, verified_ids).accepted:
+                result.accepted = True
+                result.final_output = candidate.content
+                result.termination_reason = "accepted_frontier_satisfied"
+                return True
+
+        # Synthesis fallback
+        if verified:
+            syn_result = self._synthesize_answer(query, verified)
+            if syn_result:
+                syn_output = syn_result.get("output", {})
+                final_answer = syn_output.get("final_answer", syn_output.get("answer", str(syn_output)))
+                if final_answer and final_answer != "{}":
+                    result.accepted = True
+                    result.final_output = {"answer": str(final_answer), "evidence_count": len(verified)}
+                    result.termination_reason = "accepted_synthesized"
+                    return True
+        return False
 
     def _run_all_agents(self, query, cycle):
         """Run ALL agents, return list of (proposal, decision) tuples."""
@@ -86,16 +159,9 @@ class AllAgentRevision(BaselineSystem):
             verified = self._registry.get_verified()
             result.promoted_count = len(verified)
 
-            if self._frontier.is_satisfied:
-                candidate = OutputCandidate(content={"query": query, "evidence_count": len(verified)})
-                verified_ids = {r.evidence_id for r in verified}
-                verifier = OutputVerifier(require_grounding=False)
-                if verifier.verify(candidate, verified_ids).accepted:
-                    result.accepted = True
-                    result.final_output = candidate.content
-                    result.termination_reason = "all_agent_accepted"
-                    result.cycles = cycle + 1
-                    break
+            if self._check_acceptance(query, verified, result):
+                result.cycles = cycle + 1
+                break
 
         if not result.accepted:
             result.termination_reason = result.termination_reason or "all_agent_max_cycles"

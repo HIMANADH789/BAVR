@@ -1,9 +1,0 @@
-{
-  "run_id": "run_9c61a508",
-  "experiment": "full",
-  "mode": "real",
-  "scale": "small",
-  "seed": 42,
-  "tasks": 30,
-  "duration_seconds": null
-}

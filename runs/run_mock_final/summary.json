@@ -1,0 +1,82 @@
+{
+  "run_id": "run_mock_final",
+  "mode": "mock",
+  "total_pairs": 240,
+  "tasks": 30,
+  "baselines": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7"
+  ],
+  "results_by_system": {
+    "B0": {
+      "accepted": 30,
+      "total": 30,
+      "acceptance_rate": 100.0,
+      "violations": 30,
+      "total_calls": 210,
+      "avg_calls_per_task": 7.0
+    },
+    "B1": {
+      "accepted": 30,
+      "total": 30,
+      "acceptance_rate": 100.0,
+      "violations": 0,
+      "total_calls": 60,
+      "avg_calls_per_task": 2.0
+    },
+    "B2": {
+      "accepted": 30,
+      "total": 30,
+      "acceptance_rate": 100.0,
+      "violations": 0,
+      "total_calls": 60,
+      "avg_calls_per_task": 2.0
+    },
+    "B3": {
+      "accepted": 30,
+      "total": 30,
+      "acceptance_rate": 100.0,
+      "violations": 30,
+      "total_calls": 210,
+      "avg_calls_per_task": 7.0
+    },
+    "B4": {
+      "accepted": 30,
+      "total": 30,
+      "acceptance_rate": 100.0,
+      "violations": 30,
+      "total_calls": 210,
+      "avg_calls_per_task": 7.0
+    },
+    "B5": {
+      "accepted": 11,
+      "total": 30,
+      "acceptance_rate": 36.7,
+      "violations": 142,
+      "total_calls": 210,
+      "avg_calls_per_task": 7.0
+    },
+    "B6": {
+      "accepted": 11,
+      "total": 30,
+      "acceptance_rate": 36.7,
+      "violations": 144,
+      "total_calls": 210,
+      "avg_calls_per_task": 7.0
+    },
+    "B7": {
+      "accepted": 11,
+      "total": 30,
+      "acceptance_rate": 36.7,
+      "violations": 144,
+      "total_calls": 210,
+      "avg_calls_per_task": 7.0
+    }
+  }
+}

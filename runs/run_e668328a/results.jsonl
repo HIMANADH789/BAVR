@@ -1,2 +1,0 @@
-{"task_id": "NEXORA_001", "system": "B0", "accepted": false, "answer": "", "duration": 0.001, "agent_calls": 0, "retrieval_calls": 0, "security_violations": 0, "cycles": 0, "error": "'FakeReq' object has no attribute 'control'", "timestamp": "2026-08-26T17:32:38.356968+00:00"}
-{"task_id": "NEXORA_001", "system": "B5", "accepted": false, "answer": "None", "duration": 844.808, "agent_calls": 66, "retrieval_calls": 0, "security_violations": 0, "cycles": 11, "error": null, "timestamp": "2026-08-26T17:46:43.228456+00:00"}
